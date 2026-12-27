@@ -49,7 +49,7 @@ const MESSAGES = [
 const getMonthName = (numericMonth: number) => {
   if (numericMonth >= 1 && numericMonth <= 12) {
     const date = new Date(2000, numericMonth - 1, 1) // Use any year (e.g., 2000)
-    return date.toLocaleDateString(undefined, { month: 'long' })
+    return date.toLocaleDateString('es-MX', { month: 'long' })
   } else {
     return 'Invalid month'
   }
