@@ -2,7 +2,14 @@ import type { NumberItem } from 'src/content/attributes'
 
 import Meaning from './Meaning'
 
-export const formatValues = (values: number[]): string => (values.length > 0 ? values.join(', ') : 'Ninguna')
+export const formatItem = ({ display, values }: NumberItem): string => display ?? (values.join(', ') || 'Ninguna')
+
+// What every drawing or list of numbers receives
+export type NumbersProps = {
+  items: NumberItem[]
+  selected: NumberItem
+  onPick: (item: NumberItem) => void
+}
 
 interface INumberReading {
   item: NumberItem
@@ -19,7 +26,7 @@ const NumberReading = ({ item, related, onPick }: INumberReading) => (
           item.values.length === 1 ? 'text-7xl lg:text-8xl' : 'text-5xl'
         }`}
       >
-        {formatValues(item.values)}
+        {formatItem(item)}
       </span>
       <div className="min-w-0 flex-1 basis-40">
         <h2 className="font-title text-2xl font-medium leading-tight lg:text-3xl">{item.name}</h2>
@@ -43,6 +50,15 @@ const NumberReading = ({ item, related, onPick }: INumberReading) => (
       <h3 className="font-semibold">Cómo se calcula</h3>
       <p className="text-brand-muted">{item.calculation}</p>
     </section>
+
+    {item.sides && (
+      <section>
+        <h3 className="font-semibold">Números a los lados</h3>
+        <p className="text-brand-muted">
+          Izquierda {item.sides[0]}, derecha {item.sides[1]}
+        </p>
+      </section>
+    )}
 
     {related.length > 0 && (
       <section className="flex flex-col gap-2">

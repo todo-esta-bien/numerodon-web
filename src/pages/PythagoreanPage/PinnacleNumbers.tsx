@@ -1,6 +1,4 @@
-import { formatValues } from 'src/components/NumberReading/NumberReading'
-
-import type { INumbers } from './ProfileNumbers'
+import { type NumbersProps, formatItem } from 'src/components/NumberReading/NumberReading'
 
 // Where each letter sits in the diagram, in percentages. The rest of the letters go in a list next to it.
 const POSITIONS: Record<string, { x: number; y: number }> = {
@@ -26,7 +24,7 @@ const circleColor = (letter: string): string => {
   return 'border-brand-muted border-dashed bg-brand-panel'
 }
 
-const PinnacleNumbers = ({ items, selected, onPick }: INumbers) => {
+const PinnacleNumbers = ({ items, selected, onPick }: NumbersProps) => {
   const inDiagram = items.filter((item) => POSITIONS[item.letter])
   const inList = items.filter((item) => !POSITIONS[item.letter])
 
@@ -73,7 +71,7 @@ const PinnacleNumbers = ({ items, selected, onPick }: INumbers) => {
                   item === selected ? 'lg:border-solid lg:border-brand-accent lg:bg-brand-accent lg:text-white' : ''
                 }`}
               >
-                {formatValues(item.values)}
+                {formatItem(item)}
               </span>
               <span className="rounded bg-brand-panel px-0.5 text-[13px] leading-tight sm:text-sm">
                 {item.name} ({item.letter})
@@ -95,7 +93,7 @@ const PinnacleNumbers = ({ items, selected, onPick }: INumbers) => {
             } ${item.values.length === 1 ? 'md:flex-row md:items-center md:gap-3' : ''}`}
           >
             <span className={`font-title ${item.values.length === 1 ? 'text-3xl md:w-9 md:shrink-0' : 'text-2xl'}`}>
-              {formatValues(item.values)}
+              {formatItem(item)}
             </span>
             <span className="min-w-0 text-[15px]">
               {item.name} ({item.letter})
