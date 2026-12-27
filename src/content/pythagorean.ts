@@ -1,12 +1,6 @@
 import type { PythagoreanPinnacle, PythagoreanProfile } from '@todo-esta-bien/numerodon'
 
-export type Attribute<Key> = {
-  key: Key
-  name: string
-  // The letter that identifies the number in the pinnacle
-  letter?: string
-  calculation: string
-}
+import type { Attribute } from './attributes'
 
 export const PROFILE_ATTRIBUTES: Attribute<keyof PythagoreanProfile>[] = [
   { key: 'soul', name: 'Alma', calculation: 'Suma de las vocales del nombre completo' },
@@ -68,10 +62,3 @@ export const PINNACLE_ATTRIBUTES: Attribute<keyof PythagoreanPinnacle>[] = [
     calculation: 'Números que aparecen tres veces o más de K a S, multiplicados por tres',
   },
 ]
-
-// What each number means in each place: MEANINGS['profile.soul'][9] is the text for a 9 in Alma.
-// The first part is `profile`, `pinnacle` or `destiny`, and the second one is the key of the attribute.
-// The page shows "Por escribir" for every text that is missing here.
-export const MEANINGS: Record<string, Record<string, string>> = {}
-
-export const getMeaning = (id: string, value: number | string): string | undefined => MEANINGS[id]?.[value]

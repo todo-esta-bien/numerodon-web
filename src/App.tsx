@@ -13,7 +13,8 @@ import './index.css'
 // photo background, for example, must not end up on the printed planner.
 const HomePage = lazy(() => import('src/pages/HomePage/HomePage'))
 const PlannerPage = lazy(() => import('src/pages/PlannerPage/PlannerPage'))
-const PythagoreanPage = lazy(() => import('src/pages/PythagoreanPage/PythagoreanPage'))
+const PythagoreanRoute = lazy(() => import('src/routes/PythagoreanRoute'))
+const TantricRoute = lazy(() => import('src/routes/TantricRoute'))
 
 const App = () => (
   <ErrorBoundary>
@@ -25,7 +26,8 @@ const App = () => (
             <Route path="/planner" element={<PlannerPage />} />
           </Route>
           <Route element={<NumerologyLayout />}>
-            <Route path="/pitagorica/:section?" element={<PythagoreanPage />} />
+            <Route path="/pitagorica/:section?" element={<PythagoreanRoute />} />
+            <Route path="/tantrica" element={<TantricRoute />} />
           </Route>
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

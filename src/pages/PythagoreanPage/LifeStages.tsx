@@ -1,7 +1,7 @@
 import type { PythagoreanPinnacle } from '@todo-esta-bien/numerodon'
 
 import Meaning from 'src/components/NumberReading/Meaning'
-import { getMeaning } from 'src/content/pythagorean'
+import { getMeaning } from 'src/content/meanings'
 
 const LifeStages = ({ pinnacle }: { pinnacle: PythagoreanPinnacle }) => {
   const { firstLifeStage, secondLifeStage, thirdLifeStage } = pinnacle
@@ -44,9 +44,7 @@ const LifeStages = ({ pinnacle }: { pinnacle: PythagoreanPinnacle }) => {
           ).map(([label, key]) => (
             <section key={key} className="flex flex-col gap-2 border-t border-brand-line pt-4">
               <h3 className="flex items-center gap-4">
-                <span className="font-title text-5xl font-light leading-none text-brand-pythagorean">
-                  {pinnacle[key]}
-                </span>
+                <span className="font-title text-5xl font-light leading-none text-brand-accent">{pinnacle[key]}</span>
                 <span className="text-lg font-semibold">{label}</span>
               </h3>
               <Meaning text={getMeaning(`pinnacle.${key}`, pinnacle[key])} />
