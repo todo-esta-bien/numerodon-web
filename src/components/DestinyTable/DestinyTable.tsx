@@ -130,8 +130,8 @@ const DestinyTable = ({ birthday, firstNames, fatherLastNames, motherLastNames }
           <tbody>
             <tr>
               <td>{firstNames.replace(/\s/g, '').length}</td>
-              <td>{motherLastNames.replace(/\s/g, '').length}</td>
               <td>{fatherLastNames.replace(/\s/g, '').length}</td>
+              <td>{motherLastNames.replace(/\s/g, '').length}</td>
               <td>
                 {firstNames.replace(/\s/g, '').length +
                   motherLastNames.replace(/\s/g, '').length +
