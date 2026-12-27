@@ -16,4 +16,17 @@ describe('PlannerCalendarV2', () => {
       )
     }).not.toThrow()
   })
+
+  it('shows month names in Spanish whatever the browser language', () => {
+    const { getAllByText } = render(
+      <PlannerCalendar
+        name="Julio Verne"
+        birthday={new Date('2022-10-01')}
+        consultingMonth={0}
+        consultingYear={2025}
+        selectedColor="red"
+      />
+    )
+    expect(getAllByText(/enero/)).toHaveLength(3)
+  })
 })
