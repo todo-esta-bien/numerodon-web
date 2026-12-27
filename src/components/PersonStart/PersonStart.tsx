@@ -55,11 +55,11 @@ const PersonStart = ({ initialPerson, onStart }: IPersonStart) => {
               const { value } = e.target
               setPerson((previous) => ({ ...previous, [key]: value }))
             }}
-            className="h-12 w-full min-w-0 appearance-none rounded-lg border border-brand-muted/60 bg-white px-3 text-left text-[17px] font-normal focus:outline placeholder:text-brand-muted/70 focus:outline-2 focus:outline-brand-pythagorean"
+            className="h-12 w-full min-w-0 appearance-none rounded-lg border border-brand-muted/60 bg-white px-3 text-left text-[17px] font-normal focus:outline placeholder:text-brand-muted/70 focus:outline-2 focus:outline-brand-accent"
           />
         </label>
       ))}
-      <button type="submit" className="min-h-[52px] rounded-xl bg-brand-pythagorean text-lg font-semibold text-white">
+      <button type="submit" className="min-h-[52px] rounded-xl bg-brand-accent text-lg font-semibold text-white">
         Ver sus números
       </button>
     </form>

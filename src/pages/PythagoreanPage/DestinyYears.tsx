@@ -4,7 +4,7 @@ import { DestinyTable as DestinyTableProfile } from '@todo-esta-bien/numerodon'
 
 import DestinyTable from 'src/components/DestinyTable/DestinyTable'
 import Meaning from 'src/components/NumberReading/Meaning'
-import { getMeaning } from 'src/content/pythagorean'
+import { getMeaning } from 'src/content/meanings'
 
 const BLOCK_SIZE = 23
 const BLOCKS = 5
@@ -107,7 +107,7 @@ const DestinyYears = ({ birthday, firstNames, fatherLastNames, motherLastNames }
                 cellAge === age
                   ? isCrisis(cellAge)
                     ? 'bg-brand-crisis text-white'
-                    : 'bg-brand-pythagorean text-white'
+                    : 'bg-brand-accent text-white'
                   : isCrisis(cellAge)
                     ? 'bg-brand-crisis-soft'
                     : 'bg-brand-tint'
@@ -128,7 +128,7 @@ const DestinyYears = ({ birthday, firstNames, fatherLastNames, motherLastNames }
           className="grid gap-6 border-t border-brand-line pt-5 lg:grid-cols-[1fr_2fr_1.3fr] lg:gap-10"
         >
           <header>
-            <h2 className="font-title text-6xl font-light leading-none text-brand-pythagorean lg:text-7xl">
+            <h2 className="font-title text-6xl font-light leading-none text-brand-accent lg:text-7xl">
               {table.expandedYears[age]}
             </h2>
             <p className="mt-1 text-xl font-semibold">{age} años</p>
@@ -143,7 +143,7 @@ const DestinyYears = ({ birthday, firstNames, fatherLastNames, motherLastNames }
             <h3 className="font-semibold">Números del año</h3>
             {numbers.map(({ id, name, value }) => (
               <div key={id} className="flex gap-4 border-t border-brand-line pt-3">
-                <span className="w-14 shrink-0 font-title text-3xl leading-tight text-brand-pythagorean">{value}</span>
+                <span className="w-14 shrink-0 font-title text-3xl leading-tight text-brand-accent">{value}</span>
                 <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                   <h4 className="font-semibold">{name}</h4>
                   <Meaning text={getMeaning(id, value)} />
@@ -170,7 +170,7 @@ const DestinyYears = ({ birthday, firstNames, fatherLastNames, motherLastNames }
       </section>
 
       <details className="min-w-0">
-        <summary className="flex min-h-[48px] cursor-pointer items-center font-semibold text-brand-pythagorean">
+        <summary className="flex min-h-[48px] cursor-pointer items-center font-semibold text-brand-accent">
           Ver la tabla completa
         </summary>
         <DestinyTable

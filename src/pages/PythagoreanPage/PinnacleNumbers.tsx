@@ -21,7 +21,7 @@ const BASE = ['A', 'B', 'C']
 const REALIZATIONS = ['E', 'F', 'G', 'H']
 
 const circleColor = (letter: string): string => {
-  if (BASE.includes(letter)) return 'border-brand-pythagorean bg-brand-panel'
+  if (BASE.includes(letter)) return 'border-brand-accent bg-brand-panel'
   if (REALIZATIONS.includes(letter)) return 'border-brand-tint bg-brand-ground'
   return 'border-brand-muted border-dashed bg-brand-panel'
 }
@@ -42,7 +42,7 @@ const PinnacleNumbers = ({ items, selected, onPick }: INumbers) => {
         >
           <path
             d="M16.7 48.1L33.3 33.4L50 48.1L66.7 33.4L83.3 48.1M33.3 33.4L50 18.7L66.7 33.4M16.7 48.1Q12 8 50 4M83.3 48.1Q88 8 50 4"
-            className="stroke-brand-pythagorean"
+            className="stroke-brand-accent"
             strokeWidth="1.5"
             vectorEffect="non-scaling-stroke"
           />
@@ -70,9 +70,7 @@ const PinnacleNumbers = ({ items, selected, onPick }: INumbers) => {
                 className={`flex h-[52px] w-[52px] items-center justify-center rounded-full border-2 font-title text-2xl ${circleColor(
                   item.letter
                 )} ${
-                  item === selected
-                    ? 'lg:border-solid lg:border-brand-pythagorean lg:bg-brand-pythagorean lg:text-white'
-                    : ''
+                  item === selected ? 'lg:border-solid lg:border-brand-accent lg:bg-brand-accent lg:text-white' : ''
                 }`}
               >
                 {formatValues(item.values)}
@@ -93,7 +91,7 @@ const PinnacleNumbers = ({ items, selected, onPick }: INumbers) => {
             onClick={() => onPick(item)}
             aria-current={item === selected}
             className={`flex min-h-[60px] flex-col gap-1 rounded-xl bg-brand-tint px-3 py-2 text-left leading-tight ${
-              item === selected ? 'lg:bg-brand-pythagorean lg:text-white' : ''
+              item === selected ? 'lg:bg-brand-accent lg:text-white' : ''
             } ${item.values.length === 1 ? 'md:flex-row md:items-center md:gap-3' : ''}`}
           >
             <span className={`font-title ${item.values.length === 1 ? 'text-3xl md:w-9 md:shrink-0' : 'text-2xl'}`}>

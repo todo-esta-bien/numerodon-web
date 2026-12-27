@@ -1,14 +1,6 @@
-import Meaning from './Meaning'
+import type { NumberItem } from 'src/content/attributes'
 
-export type NumberItem = {
-  id: string
-  name: string
-  letter?: string
-  // Most attributes are one number, but absences and triplicities can be several or none
-  values: number[]
-  calculation: string
-  meanings: { value: number; text?: string }[]
-}
+import Meaning from './Meaning'
 
 export const formatValues = (values: number[]): string => (values.length > 0 ? values.join(', ') : 'Ninguna')
 
@@ -23,7 +15,7 @@ const NumberReading = ({ item, related, onPick }: INumberReading) => (
   <div className="flex flex-col gap-6">
     <header className="flex flex-wrap items-center gap-x-5 gap-y-2">
       <span
-        className={`font-title font-light leading-none text-brand-pythagorean ${
+        className={`font-title font-light leading-none text-brand-accent ${
           item.values.length === 1 ? 'text-7xl lg:text-8xl' : 'text-5xl'
         }`}
       >
@@ -40,7 +32,7 @@ const NumberReading = ({ item, related, onPick }: INumberReading) => (
         <h3 className="font-semibold">Significado</h3>
         {item.meanings.map(({ value, text }) => (
           <div key={value}>
-            {item.meanings.length > 1 && <h4 className="font-title text-xl text-brand-pythagorean">{value}</h4>}
+            {item.meanings.length > 1 && <h4 className="font-title text-xl text-brand-accent">{value}</h4>}
             <Meaning text={text} className="text-lg" />
           </div>
         ))}

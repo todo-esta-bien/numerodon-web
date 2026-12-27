@@ -1,4 +1,5 @@
-import { type NumberItem, formatValues } from 'src/components/NumberReading/NumberReading'
+import { formatValues } from 'src/components/NumberReading/NumberReading'
+import type { NumberItem } from 'src/content/attributes'
 
 export interface INumbers {
   items: NumberItem[]
@@ -15,7 +16,7 @@ const ProfileNumbers = ({ items, selected, onPick }: INumbers) => (
         onClick={() => onPick(item)}
         aria-current={item === selected}
         className={`flex min-h-[104px] flex-col items-start justify-center gap-1 rounded-xl bg-brand-tint px-4 py-3 text-left sm:flex-row sm:items-center sm:justify-start sm:gap-4 ${
-          item === selected ? 'lg:bg-brand-pythagorean lg:text-white' : ''
+          item === selected ? 'lg:bg-brand-accent lg:text-white' : ''
         }`}
       >
         <span className="font-title text-5xl font-light leading-none sm:w-16 sm:shrink-0">
