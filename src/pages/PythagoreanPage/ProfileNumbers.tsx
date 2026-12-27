@@ -1,13 +1,6 @@
-import { formatValues } from 'src/components/NumberReading/NumberReading'
-import type { NumberItem } from 'src/content/attributes'
+import { type NumbersProps, formatItem } from 'src/components/NumberReading/NumberReading'
 
-export interface INumbers {
-  items: NumberItem[]
-  selected: NumberItem
-  onPick: (item: NumberItem) => void
-}
-
-const ProfileNumbers = ({ items, selected, onPick }: INumbers) => (
+const ProfileNumbers = ({ items, selected, onPick }: NumbersProps) => (
   <div className="grid grid-cols-2 gap-2.5 rounded-2xl bg-brand-panel p-3 sm:p-5">
     {items.map((item) => (
       <button
@@ -19,9 +12,7 @@ const ProfileNumbers = ({ items, selected, onPick }: INumbers) => (
           item === selected ? 'lg:bg-brand-accent lg:text-white' : ''
         }`}
       >
-        <span className="font-title text-5xl font-light leading-none sm:w-16 sm:shrink-0">
-          {formatValues(item.values)}
-        </span>
+        <span className="font-title text-5xl font-light leading-none sm:w-16 sm:shrink-0">{formatItem(item)}</span>
         <span className="leading-tight sm:text-lg">{item.name}</span>
       </button>
     ))}

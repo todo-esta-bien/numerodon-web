@@ -1,7 +1,7 @@
 import { TantricProfile } from '@todo-esta-bien/numerodon'
 
 import NumberExplorer from 'src/components/NumberExplorer/NumberExplorer'
-import { formatValues } from 'src/components/NumberReading/NumberReading'
+import { formatItem } from 'src/components/NumberReading/NumberReading'
 import { toItems } from 'src/content/attributes'
 import { TANTRIC_ATTRIBUTES } from 'src/content/tantric'
 import type { UrlParams } from 'src/hooks/useUrlParams'
@@ -40,7 +40,7 @@ const TantricPage = ({ person }: { person: UrlParams }) => {
                       isPath ? 'text-7xl sm:text-8xl' : 'text-5xl sm:text-6xl'
                     }`}
                   >
-                    {formatValues(item.values)}
+                    {formatItem(item)}
                   </span>
                   <span className="leading-tight sm:text-lg">{item.name}</span>
                 </button>

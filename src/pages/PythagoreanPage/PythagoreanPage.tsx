@@ -1,7 +1,7 @@
 import { PythagoreanPinnacle, PythagoreanProfile } from '@todo-esta-bien/numerodon'
 
-import AppLink from 'src/components/AppLink/AppLink'
 import NumberExplorer from 'src/components/NumberExplorer/NumberExplorer'
+import SectionTabs from 'src/components/SectionTabs/SectionTabs'
 import { toItems } from 'src/content/attributes'
 import { PINNACLE_ATTRIBUTES, PROFILE_ATTRIBUTES } from 'src/content/pythagorean'
 import type { UrlParams } from 'src/hooks/useUrlParams'
@@ -46,21 +46,12 @@ const PythagoreanPage = ({ person, section: wanted, hrefFor, onSectionChange }: 
     <>
       <title>{`${firstNames} ${fatherLastNames} ${motherLastNames} - Pitagórica | Numerodón`}</title>
 
-      <nav aria-label="Partes de la numerología pitagórica" className="grid grid-cols-4 sm:flex sm:gap-2">
-        {SECTIONS.map(({ slug: target, name, longName }) => (
-          <AppLink
-            key={target}
-            href={hrefFor(target)}
-            aria-current={target === section ? 'page' : undefined}
-            className={`flex min-h-[46px] items-center justify-center border-b-[3px] font-semibold sm:px-4 sm:text-lg ${
-              target === section ? 'border-brand-accent text-brand-accent' : 'border-transparent text-brand-muted'
-            }`}
-          >
-            <span className={longName ? 'sm:hidden' : ''}>{name}</span>
-            {longName && <span className="hidden sm:inline">{longName}</span>}
-          </AppLink>
-        ))}
-      </nav>
+      <SectionTabs
+        label="Partes de la numerología pitagórica"
+        sections={SECTIONS}
+        current={section}
+        hrefFor={hrefFor}
+      />
 
       {(section === 'perfil' || section === 'pinaculo') && (
         <NumberExplorer

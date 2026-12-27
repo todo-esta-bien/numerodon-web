@@ -14,6 +14,7 @@ import './index.css'
 const HomePage = lazy(() => import('src/pages/HomePage/HomePage'))
 const PlannerPage = lazy(() => import('src/pages/PlannerPage/PlannerPage'))
 const PythagoreanRoute = lazy(() => import('src/routes/PythagoreanRoute'))
+const Base22Route = lazy(() => import('src/routes/Base22Route'))
 const TantricRoute = lazy(() => import('src/routes/TantricRoute'))
 
 const App = () => (
@@ -27,6 +28,7 @@ const App = () => (
           </Route>
           <Route element={<NumerologyLayout />}>
             <Route path="/pitagorica/:section?" element={<PythagoreanRoute />} />
+            <Route path="/base-22/:section?" element={<Base22Route />} />
             <Route path="/tantrica" element={<TantricRoute />} />
           </Route>
           <Route path="*" element={<NotFoundPage />} />

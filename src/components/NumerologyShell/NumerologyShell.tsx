@@ -17,7 +17,7 @@ type Numerology = {
 const NUMEROLOGIES: Numerology[] = [
   { name: 'Pitagórica', uses: 'Nombre y fecha', path: '/pitagorica', accent: '90 54 168', tint: '235 231 251' },
   { name: 'Tántrica', uses: 'Fecha', path: '/tantrica', accent: '138 70 0', tint: '251 235 218' },
-  { name: 'Base 22', uses: 'Fecha' },
+  { name: 'Base 22', uses: 'Fecha', path: '/base-22', accent: '11 100 112', tint: '221 240 242' },
   { name: 'Evolutiva', uses: 'Nombre y fecha' },
 ]
 
