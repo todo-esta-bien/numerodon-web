@@ -178,7 +178,7 @@ const PlannerCalendar = ({ name, birthday, consultingMonth, consultingYear, sele
           </div>
           <div className="flex flex-1 items-center text-sm">
             <div
-              className={`flex aspect-square items-center justify-center border-b-2 border-l-2 p-2 ${BORDER_COLORS[selectedColor][300]}`}
+              className={`flex aspect-square items-center justify-center border-b-2 border-l-2 p-2 text-black ${BORDER_COLORS[selectedColor][300]}`}
             >
               08
             </div>{' '}
