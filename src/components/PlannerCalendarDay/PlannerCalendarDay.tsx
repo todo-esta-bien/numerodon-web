@@ -11,19 +11,17 @@ const PlannerCalendarDay = ({ universalDay, personalDay, calendarDay, selectedCo
   const shouldRender = universalDay && personalDay && calendarDay
 
   return (
-    <div
-      className={`border font-display ${BORDER_COLORS[selectedColor][300]} ${TEXT_COLORS[selectedColor][700]}`}
-    >
+    <div className={`border font-display ${BORDER_COLORS[selectedColor][300]} ${TEXT_COLORS[selectedColor][700]}`}>
       <div className="flex justify-between p-2">
         {shouldRender && (
           <>
             <div
-              className={`mr-2 flex aspect-square w-full items-center justify-center rounded-full text-lg ${BACKGROUND_COLORS[selectedColor][200]}`}
+              className={`mr-2 flex aspect-square w-full items-center justify-center rounded-full text-lg sm:text-2xl lg:text-4xl ${BACKGROUND_COLORS[selectedColor][200]}`}
             >
               {universalDay}
             </div>
             <div
-              className={`flex aspect-square items-center justify-center border-b-2 border-l-2 p-2 ${BORDER_COLORS[selectedColor][500]}`}
+              className={`flex aspect-square items-center justify-center border-b-2 border-l-2 p-2 text-black ${BORDER_COLORS[selectedColor][500]}`}
             >
               {calendarDay}
             </div>
