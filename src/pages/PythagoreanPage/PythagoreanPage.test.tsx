@@ -90,9 +90,27 @@ describe('PythagoreanPage', () => {
     expect(screen.getByRole('heading', { name: '1980' })).toBeInTheDocument()
   })
 
-  it('opens without a name', async () => {
+  it('asks for the name and the birthday before anything else', async () => {
     window.history.replaceState({}, '', '/pitagorica/destino')
     render(<App />)
-    expect(await screen.findByText(/Escribe el nombre completo/)).toBeInTheDocument()
+    const fill = (label: string, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } })
+
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
+    fill('Nombre(s)', 'María ')
+    fill('Apellidos paternos', 'Tamez')
+    fill('Apellidos maternos', 'Ramírez')
+    fill('Fecha de nacimiento', '1976-10-25')
+    fireEvent.click(screen.getByRole('button', { name: 'Ver sus números' }))
+
+    expect(await screen.findByRole('button', { name: 'María Tamez Ramírez' })).toBeInTheDocument()
+    expect(window.location.pathname).toBe('/pitagorica/destino')
+    expect(new URLSearchParams(window.location.search).get('birthday')).toBe('1976-10-25')
+  })
+
+  it('asks only for what a link is missing', () => {
+    window.history.replaceState({}, '', '/pitagorica?firstNames=Ana&fatherLastNames=Tamez&motherLastNames=Ruiz')
+    render(<App />)
+    expect(screen.getByLabelText('Nombre(s)')).toHaveValue('Ana')
+    expect(screen.getByLabelText('Fecha de nacimiento')).toHaveValue('')
   })
 })

@@ -1,13 +1,15 @@
 import '@fontsource-variable/jost'
 import '@fontsource-variable/source-sans-3'
 
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
+import { CakeIcon } from '@heroicons/react/24/outline'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 
 import PersonForms from 'src/components/PersonForms/PersonForms'
-import usePersonParams from 'src/hooks/usePersonParams'
-import { toSearch } from 'src/hooks/useUrlParams'
+import PersonStart from 'src/components/PersonStart/PersonStart'
+import usePersonParams, { isComplete, readPerson } from 'src/hooks/usePersonParams'
+import { type UrlParams, toSearch } from 'src/hooks/useUrlParams'
 import { LayoutContext } from 'src/layouts/HomeLayout/HomeLayout'
 
 type Numerology = {
@@ -29,7 +31,7 @@ const tabClasses =
 
 const openModal = (id: string) => document.getElementById(id)?.click()
 
-const NumerologyLayout = () => {
+const PersonPages = () => {
   const [urlParams, setUrlParams] = usePersonParams()
   const { key: visit } = useLocation()
   const search = toSearch(urlParams)
@@ -50,61 +52,78 @@ const NumerologyLayout = () => {
 
   return (
     <LayoutContext.Provider value={{ urlParams, setUrlParams }}>
-      <div className="min-h-screen bg-brand-ground font-body text-[17px] leading-normal text-brand-ink">
-        <main className="mx-auto flex max-w-7xl flex-col gap-4 p-4 sm:gap-5 sm:p-6 lg:p-10">
-          <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-1">
-            <div className="flex min-w-0 max-w-full flex-col items-start">
-              <h1 className="max-w-full font-title text-2xl font-medium leading-tight sm:text-3xl">
-                <button type="button" className="break-words text-left" onClick={() => openModal('name-modal')}>
-                  {fullName || 'Escribe el nombre'}
-                </button>
-              </h1>
-              <button
-                type="button"
-                className="min-h-[44px] text-brand-muted underline decoration-brand-pythagorean/40 underline-offset-4 first-letter:uppercase"
-                onClick={() => openModal('date-modal')}
-              >
-                {prettyDate}
-              </button>
-            </div>
-          </header>
-
-          <nav aria-label="Numerologías" className="grid grid-cols-4 gap-1.5 sm:gap-2.5">
-            {NUMEROLOGIES.map(({ name, uses, path }) =>
-              path ? (
-                <NavLink
-                  key={name}
-                  to={{ pathname: path, search }}
-                  className={({ isActive }) =>
-                    `${tabClasses} ${isActive ? 'bg-brand-pythagorean text-white' : 'bg-brand-panel'}`
-                  }
-                >
-                  <strong className="font-title text-sm font-medium leading-tight min-[360px]:text-[15px] sm:text-[22px]">
-                    {name}
-                  </strong>
-                  <span className="hidden text-[15px] sm:block">{uses}</span>
-                </NavLink>
-              ) : (
-                <span key={name} className={`${tabClasses} border border-brand-panel text-brand-muted`}>
-                  <span className="font-title text-[15px] leading-tight sm:text-[22px]">{name}</span>
-                  <span className="text-xs sm:text-[15px]">Pronto</span>
-                </span>
-              )
-            )}
-          </nav>
-
-          <Outlet />
-
-          <Link
-            to={{ pathname: '/', search }}
-            className="flex min-h-[44px] items-center self-start text-brand-pythagorean underline underline-offset-4"
+      <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-1">
+        <div className="flex min-w-0 max-w-full flex-col items-start">
+          <h1 className="max-w-full font-title text-2xl font-medium leading-tight sm:text-3xl">
+            <button type="button" className="break-words text-left" onClick={() => openModal('name-modal')}>
+              {fullName || 'Escribe el nombre'}
+            </button>
+          </h1>
+          <button
+            type="button"
+            className="flex min-h-[44px] items-center gap-2 text-left text-brand-muted"
+            onClick={() => openModal('date-modal')}
           >
-            Tablero completo
-          </Link>
-        </main>
-        <PersonForms urlParams={urlParams} setUrlParams={setUrlParams} />
-      </div>
+            <CakeIcon aria-hidden="true" className="h-6 w-6 shrink-0 text-brand-pythagorean" />
+            <span className="sr-only">Fecha de nacimiento: </span>
+            <span className="inline-block underline decoration-brand-pythagorean/40 underline-offset-4 first-letter:uppercase">
+              {prettyDate}
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <nav aria-label="Numerologías" className="grid grid-cols-4 gap-1.5 sm:gap-2.5">
+        {NUMEROLOGIES.map(({ name, uses, path }) =>
+          path ? (
+            <NavLink
+              key={name}
+              to={{ pathname: path, search }}
+              className={({ isActive }) =>
+                `${tabClasses} ${isActive ? 'bg-brand-pythagorean text-white' : 'bg-brand-panel'}`
+              }
+            >
+              <strong className="font-title text-sm font-medium leading-tight min-[360px]:text-[15px] sm:text-[22px]">
+                {name}
+              </strong>
+              <span className="hidden text-[15px] sm:block">{uses}</span>
+            </NavLink>
+          ) : (
+            <span key={name} className={`${tabClasses} border border-brand-panel text-brand-muted`}>
+              <span className="font-title text-[15px] leading-tight sm:text-[22px]">{name}</span>
+              <span className="text-xs sm:text-[15px]">Pronto</span>
+            </span>
+          )
+        )}
+      </nav>
+
+      <Outlet />
+
+      <Link
+        to={{ pathname: '/', search }}
+        className="flex min-h-[44px] items-center self-start text-brand-pythagorean underline underline-offset-4"
+      >
+        Tablero completo
+      </Link>
+      <PersonForms urlParams={urlParams} setUrlParams={setUrlParams} />
     </LayoutContext.Provider>
+  )
+}
+
+const NumerologyLayout = () => {
+  const [hasPerson, setHasPerson] = useState(() => isComplete(readPerson()))
+
+  const start = (person: UrlParams) => {
+    window.history.replaceState(window.history.state, '', `${window.location.pathname}${toSearch(person)}`)
+    setHasPerson(true)
+  }
+
+  return (
+    <div className="min-h-screen bg-brand-ground font-body text-[17px] leading-normal text-brand-ink">
+      <main className="mx-auto flex max-w-7xl flex-col gap-4 p-4 sm:gap-5 sm:p-6 lg:p-10">
+        {hasPerson ? <PersonPages /> : <PersonStart initialPerson={readPerson()} onStart={start} />}
+      </main>
+    </div>
   )
 }
 
